@@ -1,0 +1,272 @@
+/* Flight Strike & 3X Business Engine - dark glassmorphism dashboard */
+
+:root {
+  --bg: #0b1020;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --text: #e8ecf4;
+  --muted: #93a0b8;
+  --accent: #6c8cff;
+  --accent2: #38d9a9;
+  --danger: #ff6b6b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(1200px 600px at 80% -10%, #1b2a55 0%, var(--bg) 55%) fixed;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  backdrop-filter: blur(14px);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 18px;
+  padding: 14px 20px;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; flex: 1; }
+.brand .logo { font-size: 26px; }
+.brand h1 { font-size: 18px; font-weight: 600; margin: 0; }
+.brand .amp { color: var(--accent); }
+
+.pipeline-badge {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.08);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.pipeline-badge.running { background: rgba(108,140,255,0.18); color: var(--accent); }
+.pipeline-badge.done { background: rgba(56,217,169,0.18); color: var(--accent2); }
+.pipeline-badge.paused, .pipeline-badge.captcha { background: rgba(255,107,107,0.18); color: var(--danger); }
+
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+main { padding: 0 18px 40px; }
+
+.search-bar {
+  display: grid;
+  grid-template-columns: 1.4fr 1.4fr 1fr 1fr 1.2fr;
+  gap: 14px;
+  padding: 18px 20px;
+  align-items: end;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.field input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: rgba(0,0,0,0.25);
+  color: var(--text);
+  font-size: 14px;
+  text-transform: none;
+}
+
+.field input:focus { outline: 2px solid var(--accent); }
+
+.field.actions { display: flex; gap: 8px; }
+
+.primary-btn {
+  flex: 1;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, #6c8cff, #9b6cff);
+}
+.primary-btn.stop { background: linear-gradient(135deg, #ff6b6b, #ff9f43); }
+
+.ghost-btn {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.danger-btn {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,107,107,0.5);
+  background: rgba(255,107,107,0.12);
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.hidden { display: none !important; }
+
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  margin: 18px 2px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.04);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 13px;
+}
+.pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.deal-card { padding: 16px 18px; }
+.deal-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.badge {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.1);
+  color: var(--muted);
+}
+.badge.provider { background: rgba(108,140,255,0.25); color: var(--accent); }
+.badge.verified { background: rgba(56,217,169,0.2); color: var(--accent2); }
+.badge.discount { background: #0ca678; color: #fff; font-weight: 700; font-size: 12px; }
+
+.deal-route { font-size: 17px; font-weight: 700; margin: 4px 0; }
+.deal-prices { display: flex; align-items: baseline; gap: 12px; margin: 8px 0; }
+.deal-prices .baseline { color: var(--muted); text-decoration: line-through; }
+.deal-prices .dump { font-size: 26px; font-weight: 800; color: var(--accent2); }
+.deal-strike { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+
+.deal-book {
+  display: inline-block;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6c8cff, #9b6cff);
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.log-panel { margin-top: 22px; padding: 14px 18px; }
+.log-panel h2 { font-size: 14px; margin: 0 0 8px; color: var(--muted); }
+#engine-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  font-size: 12px;
+  color: var(--muted);
+  font-family: ui-monospace, Consolas, monospace;
+}
+#engine-log li { padding: 2px 0; }
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(560px, 92vw);
+  height: 100vh;
+  overflow-y: auto;
+  padding: 22px;
+  border-radius: 0;
+  border-left: 1px solid var(--glass-border);
+  z-index: 50;
+  background: rgba(15, 22, 44, 0.92);
+}
+
+.drawer-head { display: flex; justify-content: space-between; align-items: center; }
+.drawer-head h2 { margin: 0; font-size: 18px; }
+
+.drawer-section { margin-top: 22px; }
+.drawer-section label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 12px 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.drawer-section select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: rgba(0,0,0,0.3);
+  color: var(--text);
+}
+.drawer-section h3 { font-size: 14px; color: var(--text); }
+
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+#route-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-top: 8px;
+}
+#route-table th, #route-table td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--glass-border);
+}
+#route-table th { color: var(--muted); font-weight: 600; }
+
+.add-route {
+  display: grid;
+  grid-template-columns: 70px 70px 1fr 1.4fr 1fr 70px auto;
+  gap: 6px;
+  margin-top: 10px;
+}
+.add-route input {
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  background: rgba(0,0,0,0.25);
+  color: var(--text);
+  font-size: 12px;
+}
+
+#save-routes-btn { margin-top: 14px; width: 100%; }
+
+@media (max-width: 900px) {
+  .search-bar { grid-template-columns: 1fr 1fr; }
+}
