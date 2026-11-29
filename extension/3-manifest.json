@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Flight Strike & 3X Business Engine",
+  "version": "2.1.0",
+  "description": "Automated zero-cost Business Class 3X fuel-dump discovery engine.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://*.google.com/*",
+    "*://*.kayak.com/*",
+    "*://*.kayak.co.uk/*",
+    "*://*.momondo.com/*",
+    "*://*.momondo.co.uk/*",
+    "*://*.skyscanner.com/*"
+  ],
+  "action": {
+    "default_title": "Open Flight Strike Dashboard"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.google.com/travel/flights*",
+        "*://*.kayak.com/*",
+        "*://*.kayak.co.uk/*",
+        "*://*.momondo.com/*",
+        "*://*.momondo.co.uk/*",
+        "*://*.skyscanner.com/*"
+      ],
+      "js": [
+        "content_interceptor.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.google.com/travel/flights*",
+        "*://*.kayak.com/*",
+        "*://*.kayak.co.uk/*",
+        "*://*.momondo.com/*",
+        "*://*.momondo.co.uk/*",
+        "*://*.skyscanner.com/*"
+      ],
+      "js": [
+        "content_scraper.js"
+      ],
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    }
+  ]
+}
