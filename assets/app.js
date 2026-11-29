@@ -3,11 +3,11 @@ var T={
 en:{},
 ar:{
 nav_what:"الإضافة بتعمل إيه",nav_how:"بتشتغل إزاي",nav_features:"المميزات",nav_install:"التثبيت",nav_rel:"الإصدارات",rel_h:"الإصدارات",rel_p:"كل إصدار بيفضل هنا. نزّل الأحدث، أو نزّل إصدار أقدم لو محتاجه. كل إصدار ملف zip بتحمّله بنفس الطريقة.",rel_latest:"الأحدث",rel_dl:"تحميل",nav_limits:"القيود",
-pill:"إضافة كروم · Manifest V3 · الإصدار 2.0.1",
+pill:"إضافة كروم وفايرفوكس · Manifest V3 · الإصدار 2.1.0",
 h1:"دوّر على تذاكر درجة رجال الأعمال الأرخص بتجربة رحلة تالتة.",
 lead:"Flight Strike & 3X Business Engine بتضيف رحلة «ضربة» لخط سير متعدد المدن وتقارن السعر النهائي بسعر الرحلة العادية. كل حاجة شغالة جوه المتصفح بتاعك. مفيش APIs مدفوعة ولا مفاتيح ولا سيرفرات.",
-cta_dl:"نزّل الكود (ZIP)",cta_steps:"خطوات التثبيت",
-cta_note:"كروم مش بيسمح بتثبيت إضافة من صفحة ويب. بتحمّلها مرة واحدة كإضافة غير مضغوطة (Unpacked)، وبتاخد حوالي دقيقة.",
+cta_dl:"نزّل لكروم (ZIP)",cta_dl_ff:"نزّل لفايرفوكس (ZIP)",cta_steps:"خطوات التثبيت",
+cta_note:"كروم وفايرفوكس مش بيسمحوا بتثبيت إضافة من الصفحة دي. بتحمّلها بنفسك: Unpacked في كروم، وكإضافة مؤقتة في فايرفوكس. بتاخد حوالي دقيقة.",
 what_h:"الإضافة بتعمل إيه",
 what_p:"بتكتب مطار الذهاب والوصول والتواريخ. المحرك بيقرا سعر درجة رجال الأعمال العادي من ٣ مواقع حجز، وبعدين بيجرّب قايمة خطوط قصيرة كرحلة تالتة. لو الإجمالي مع الرحلة الزيادة أقل، بيطلعلك كارت فيه التوفير وزرار يفتح نفس خط السير على موقع الحجز. والحجز بتعمله بنفسك.",
 w1_h:"بيقارن، مبيحجزش",w1_p:"بيدوّر ويرتّب. الحجز دايمًا على إيدك، على موقع الجهة نفسها.",
@@ -24,14 +24,23 @@ f3_h:"إيقاف واستكمال وإعادة",f3_p:"وقّف تشغيل طوي
 f4_h:"بيكتشف الكابتشا",f4_p:"بيكتشف الكابتشا، بيوقف، بيفتحلك التاب تحلها، وبعدين بيكمّل.",
 f5_h:"جدول خطوط قابل للتعديل",f5_p:"شغّل أو أوقف أي خط، أضف خطوطك، وصدّر واستورد قواعد بيانات JSON وادمجها.",
 f6_h:"صلاحيات قليلة",f6_p:"storage وtabs وscripting بس، وإذن الوصول لمواقع الحجز الستة اللي بيقراها.",
-inst_h:"التثبيت (Load Unpacked)",
-inst_p:"ده تثبيت للمطورين. أي موقع مش هيقدر يضيف إضافة لكروم بضغطة واحدة، فاتبع الخطوات دي.",
+inst_h:"التثبيت (كروم)",
+inst_p:"ده تثبيت للمطورين. أي موقع مش هيقدر يضيف إضافة لكروم بضغطة واحدة، فاتبع الخطوات دي. خطوات فايرفوكس تحت.",
 i1:"نزّل الملف أدناه وفك الضغط. هتلاقي فولدر اسمه <code>flight-strike-engine</code>.",
 i2:"في كروم افتح <code>chrome://extensions</code>.",
 i3:"فعّل <b>Developer mode</b> (فوق على اليمين).",
 i4:"دوس <b>Load unpacked</b> واختار فولدر <code>flight-strike-engine</code>.",
 i5:"دوس على أيقونة الإضافة. لوحة التحكم هتفتح في تاب كاملة.",
-dl_meta:"الإصدار 2.0.1 · حوالي 28 كيلوبايت · 13 ملف",
+dl_meta:"الإصدار 2.1.0 · حوالي 29 كيلوبايت · 13 ملف",
+ff_h:"التثبيت (فايرفوكس)",
+ff_p:"محتاج فايرفوكس 128 أو أحدث على كمبيوتر. ده بيثبّت الإضافة كإضافة مؤقتة. فايرفوكس بيشيلها لما تقفله وتفتحه تاني، وتحتاج تحمّلها من الأول. مش هتفضل غير لو الإضافة موقّعة من موزيلا، والنسخة دي مش موقّعة.",
+fi1:"نزّل ملف فايرفوكس وفك الضغط. هتلاقي فولدر اسمه <code>flight-strike-engine-firefox</code>.",
+fi2:"في فايرفوكس افتح <code>about:debugging#/runtime/this-firefox</code>.",
+fi3:"دوس <b>Load Temporary Add-on...</b>",
+fi4:"افتح الفولدر اللي فكيته واختار الملف <code>manifest.json</code>.",
+fi5:"دوس على أيقونة الإضافة في شريط الأدوات (أو من قايمة قطعة البازل). لوحة التحكم هتفتح في تاب كاملة. لو الأيقونة مخبية، ثبّتها من قايمة البازل.",
+ff_meta:"الإصدار 2.1.0 · فايرفوكس 128+ · مؤقتة لحد ما توقّع",
+ff_phone:"فايرفوكس للأندرويد مش مدعوم في النسخة دي.",
 guide:"الدليل الكامل (PDF بالعربي)",
 phone:"على الموبايل؟ كروم على أندرويد وiOS مش بيحمّل إضافات Unpacked. استخدم كروم على كمبيوتر.",
 lim_h:"القيود بصراحة",
@@ -62,7 +71,7 @@ function renderRel(){
     return '<article class="rel'+(lt?' latest':'')+'"><div class="rel-top"><h3>v'+esc(r.version)+'</h3>'+(lt?'<span class="tag">'+(l==='ar'?T.ar.rel_latest:'Latest')+'</span>':'')+'<span class="rel-date">'+esc(r.date)+'</span><a class="btn small" href="'+esc(r.file)+'" download>'+(l==='ar'?T.ar.rel_dl:'Download')+'</a></div><ul>'+notes+'</ul></article>';}).join('');
   document.getElementById('rel-list').innerHTML=h;
   var cur=REL.releases.filter(function(r){return r.version===REL.latest;})[0];
-  if(cur)document.querySelectorAll('a.btn[download][data-i18n=cta_dl]').forEach(function(b){b.href=cur.file;});
+  if(cur){var cf=(cur.files&&cur.files.chrome)||cur.file;document.querySelectorAll('a.btn[download][data-i18n=cta_dl]').forEach(function(b){b.href=cf;});if(cur.files&&cur.files.firefox)document.querySelectorAll('a.btn[download][data-ff]').forEach(function(b){b.href=cur.files.firefox;});}
 }
 var _set=set;set=function(l){_set(l);renderRel();};
 document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.lang);});});
