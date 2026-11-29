@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight Strike &amp; 3X Business Engine</title>
+<meta name="description" content="A Chrome and Firefox extension (Manifest V3) that hunts cheaper business class fares by testing a third strike leg. Runs locally, zero cost.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true">✈</span><span>Flight Strike</span></a>
+    <nav class="links">
+      <a href="#what" data-i18n="nav_what">What it does</a>
+      <a href="#how" data-i18n="nav_how">How it works</a>
+      <a href="#features" data-i18n="nav_features">Features</a>
+      <a href="#install" data-i18n="nav_install">Install</a>
+      <a href="#releases" data-i18n="nav_rel">Versions</a>
+      <a href="#limits" data-i18n="nav_limits">Limitations</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="btn-en" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" id="btn-ar" data-lang="ar" aria-pressed="false">عربي</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <span class="pill" data-i18n="pill">Chrome and Firefox extension · Manifest V3 · v2.1.0</span>
+    <h1 data-i18n="h1">Find cheaper business class fares by testing a third leg.</h1>
+    <p class="lead" data-i18n="lead">Flight Strike &amp; 3X Business Engine adds a "strike" flight to a multi-city itinerary and compares the final price with the normal round trip. It all runs in your browser. No paid APIs, no keys, no servers.</p>
+    <div class="cta">
+      <a class="btn primary" href="downloads/flight-strike-engine-v2.1.0.zip" download data-i18n="cta_dl">Download for Chrome (.zip)</a>
+      <a class="btn primary" href="downloads/flight-strike-engine-firefox-v2.1.0.zip" download data-i18n="cta_dl_ff" data-ff="1">Download for Firefox (.zip)</a>
+      <a class="btn" href="#install" data-i18n="cta_steps">Install steps</a>
+    </div>
+    <p class="note" data-i18n="cta_note">Chrome and Firefox cannot install an extension from this page. You load it yourself: unpacked in Chrome, as a temporary add-on in Firefox. It takes about a minute.</p>
+  </div>
+</section>
+
+<section id="what" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="what_h">What it does</h2>
+    <p class="sub" data-i18n="what_p">You enter an origin, a destination and dates. The engine reads the normal business class price from three booking sites, then tries a list of short routes as a third flight. If the total with the extra leg is lower, you get a card with the saving and a button that opens the same itinerary on the booking site. You book it yourself.</p>
+    <div class="grid3">
+      <div class="card"><h3 data-i18n="w1_h">Compares, never books</h3><p data-i18n="w1_p">It finds and ranks. You always make the booking, on the provider's own site.</p></div>
+      <div class="card"><h3 data-i18n="w2_h">Learns from tests</h3><p data-i18n="w2_p">Each try updates a route's success rate and average discount, so the best routes get tested first.</p></div>
+      <div class="card"><h3 data-i18n="w3_h">Local and free</h3><p data-i18n="w3_p">Data stays in chrome.storage.local on your device. Nothing is sent to a server.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="sec alt">
+  <div class="wrap">
+    <h2 data-i18n="how_h">The three-stage pipeline</h2>
+    <ol class="steps">
+      <li><span class="num">1</span><div><h3 data-i18n="s1_h">Fetching Baseline</h3><p data-i18n="s1_p">Reads the normal round-trip business fare from Kayak, Momondo and Google Flights. Records the lowest price overall and the lowest per airline.</p></div></li>
+      <li><span class="num">2</span><div><h3 data-i18n="s2_h">Testing 3X Sectors</h3><p data-i18n="s2_p">Tries each route in the database as a third flight two days after the return (three days if none are available). Slow on purpose: 3 to 6 seconds between searches.</p></div></li>
+      <li><span class="num">3</span><div><h3 data-i18n="s3_h">Verified Deals Ready</h3><p data-i18n="s3_p">Deals that pass the quality checks show up as cards: provider, airline and alliance, saving, old and new price, and an "Open Booking in Provider" button.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="features" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="feat_h">Key features</h2>
+    <div class="grid3">
+      <div class="card"><h3 data-i18n="f1_h">Three providers</h3><p data-i18n="f1_p">Kayak, Momondo and Google Flights, with a successful strike copied across the other sites.</p></div>
+      <div class="card"><h3 data-i18n="f2_h">Alliance filter</h3><p data-i18n="f2_p">Filter cards by Star Alliance, Oneworld, SkyTeam, or deals matched against the same airline's baseline.</p></div>
+      <div class="card"><h3 data-i18n="f3_h">Stop, resume, restart</h3><p data-i18n="f3_p">Pause a long run and continue later without losing progress.</p></div>
+      <div class="card"><h3 data-i18n="f4_h">Captcha aware</h3><p data-i18n="f4_p">Detects captchas, pauses, opens the tab for you to solve it, then carries on.</p></div>
+      <div class="card"><h3 data-i18n="f5_h">Editable route table</h3><p data-i18n="f5_p">Turn routes on or off, add your own, export, import and merge JSON databases.</p></div>
+      <div class="card"><h3 data-i18n="f6_h">Small permissions</h3><p data-i18n="f6_p">Only storage, tabs and scripting, plus access to the six booking-site domains it reads.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install" class="sec alt">
+  <div class="wrap">
+    <h2 data-i18n="inst_h">Install (Chrome)</h2>
+    <p class="sub" data-i18n="inst_p">This is a developer install. A website cannot add an extension to Chrome in one click, so follow these steps. Firefox steps are below.</p>
+    <div class="install">
+      <ol class="list">
+        <li data-i18n="i1">Download the zip below and unzip it. You get a folder named <code>flight-strike-engine</code>.</li>
+        <li data-i18n="i2">In Chrome, open <code>chrome://extensions</code>.</li>
+        <li data-i18n="i3">Turn on <b>Developer mode</b> (top right).</li>
+        <li data-i18n="i4">Click <b>Load unpacked</b> and choose the <code>flight-strike-engine</code> folder.</li>
+        <li data-i18n="i5">Click the extension icon. The dashboard opens in a full tab.</li>
+      </ol>
+      <div class="dl">
+        <a class="btn primary big" href="downloads/flight-strike-engine-v2.1.0.zip" download data-i18n="cta_dl">Download for Chrome (.zip)</a>
+        <p class="meta" data-i18n="dl_meta">v2.1.0 · about 29 KB · 13 files</p>
+        <p class="meta"><a href="docs/guide-ar.pdf" data-i18n="guide">Full guide (PDF, Arabic)</a></p>
+        <p class="meta" data-i18n="phone">Using a phone? Chrome on Android and iOS cannot load unpacked extensions. Use Chrome on a computer.</p>
+      </div>
+    </div>
+    <h2 id="firefox" style="margin-top:48px" data-i18n="ff_h">Install (Firefox)</h2>
+    <p class="sub" data-i18n="ff_p">Needs Firefox 128 or newer on a computer. This installs the add-on as temporary. Firefox removes it when you restart the browser, and you have to load it again. It only stays if the add-on is signed by Mozilla, and this build is not signed.</p>
+    <div class="install">
+      <ol class="list">
+        <li data-i18n="fi1">Download the Firefox zip and unzip it. You get a folder named <code>flight-strike-engine-firefox</code>.</li>
+        <li data-i18n="fi2">In Firefox, open <code>about:debugging#/runtime/this-firefox</code>.</li>
+        <li data-i18n="fi3">Click <b>Load Temporary Add-on...</b></li>
+        <li data-i18n="fi4">Open the unzipped folder and choose the file <code>manifest.json</code>.</li>
+        <li data-i18n="fi5">Click the extension icon in the toolbar (or in the puzzle menu). The dashboard opens in a full tab. If the icon is hidden, pin it from the puzzle menu.</li>
+      </ol>
+      <div class="dl">
+        <a class="btn primary big" href="downloads/flight-strike-engine-firefox-v2.1.0.zip" download data-i18n="cta_dl_ff" data-ff="1">Download for Firefox (.zip)</a>
+        <p class="meta" data-i18n="ff_meta">v2.1.0 · Firefox 128+ · temporary until signed</p>
+        <p class="meta" data-i18n="ff_phone">Firefox for Android is not supported by this build.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="releases" class="sec alt">
+  <div class="wrap">
+    <h2 data-i18n="rel_h">Versions</h2>
+    <p class="sub" data-i18n="rel_p">Every release stays here. Install the newest, or download an older one if you need it. Each version is a zip you load the same way.</p>
+    <div id="rel-list" class="rel-list">
+      <article class="rel latest">
+        <div class="rel-top"><h3>v2.1.0</h3><span class="tag" data-i18n="rel_latest">Latest</span><span class="rel-date">2026-11-29</span>
+        <a class="btn small" href="downloads/flight-strike-engine-v2.1.0.zip" download>Chrome</a> <a class="btn small" href="downloads/flight-strike-engine-firefox-v2.1.0.zip" download>Firefox</a></div>
+        <ul><li>New Firefox build (Firefox 128 or newer). Same dashboard, engine, providers and route database as Chrome.</li><li>The Firefox build runs its background as an event page, since Firefox has no MV3 service workers, and has a Gecko add-on ID.</li><li>Install in Firefox is temporary: it is removed when Firefox restarts unless the add-on is signed.</li><li>The Chrome build has no code changes. Only the version number moved to 2.1.0.</li></ul>
+      </article>
+      <article class="rel">
+        <div class="rel-top"><h3>v2.0.1</h3><span class="rel-date">2026-11-29</span>
+        <a class="btn small" href="downloads/flight-strike-engine-v2.0.1.zip" download data-i18n="rel_dl">Download</a></div>
+        <ul><li>Fixed the Google Flights multi-city link. It now opens all legs with the right cabin and currency instead of an empty search form.</li><li>Kayak and Momondo are unchanged.</li></ul>
+      </article>
+      <article class="rel">
+        <div class="rel-top"><h3>v2.0.0</h3><span class="rel-date">2026-11-29</span>
+        <a class="btn small" href="downloads/flight-strike-engine-v2.0.0.zip" download data-i18n="rel_dl">Download</a></div>
+        <ul><li>First public release.</li><li>Three-stage pipeline: baseline, 3X sector tests, verified deals.</li><li>Kayak, Momondo and Google Flights support.</li><li>Editable route table with JSON export, import and merge.</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="limits" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="lim_h">Honest limitations</h2>
+    <ul class="limits">
+      <li data-i18n="l1"><b>Sites change.</b> Page reading depends on how Kayak and Google lay out results. A redesign can break it until it is fixed.</li>
+      <li data-i18n="l3"><b>Captchas and blocks.</b> Expect them on long runs. The engine pauses and asks you to solve them. A full database on three sites can take an hour or more.</li>
+      <li data-i18n="l4"><b>Airline rules.</b> Throwaway or fuel-dump ticketing usually breaks airlines' fare rules. A ticket can be cancelled without refund and loyalty accounts can be at risk. Never fly a leg you plan to skip if the rest of the ticket depends on it. Use this to explore and compare, and book at your own risk.</li>
+      <li data-i18n="l5"><b>No promised savings.</b> The starter routes worked in the past. That is not a promise they work today.</li>
+      <li data-i18n="l6"><b>Not official.</b> Not affiliated with Google, Kayak, Momondo, Skyscanner or any airline.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><b>Flight Strike &amp; 3X Business Engine</b><br><span data-i18n="foot_l">MIT licensed · built by Ayman Akram</span></div>
+    <div class="flinks">
+      <a href="https://github.com/AymanAkram2000" rel="noopener">GitHub</a>
+      <a href="extension/README.md" data-i18n="foot_docs">Arabic README</a>
+      <a href="LICENSE">LICENSE</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
