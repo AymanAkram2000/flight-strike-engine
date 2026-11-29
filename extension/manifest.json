@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Flight Strike & 3X Business Engine",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "Automated zero-cost Business Class 3X fuel-dump discovery engine.",
   "permissions": [
     "storage",
@@ -33,7 +33,9 @@
         "*://*.momondo.co.uk/*",
         "*://*.skyscanner.com/*"
       ],
-      "js": ["content_interceptor.js"],
+      "js": [
+        "content_interceptor.js"
+      ],
       "run_at": "document_start",
       "world": "MAIN"
     },
@@ -46,7 +48,9 @@
         "*://*.momondo.co.uk/*",
         "*://*.skyscanner.com/*"
       ],
-      "js": ["content_scraper.js"],
+      "js": [
+        "content_scraper.js"
+      ],
       "run_at": "document_idle",
       "world": "ISOLATED"
     }
