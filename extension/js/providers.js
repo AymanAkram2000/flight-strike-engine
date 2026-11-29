@@ -54,14 +54,42 @@ export class GoogleFlightsProvider extends BaseFlightProvider {
     super('google', 'Google Flights', { rateLimitDelay: 3500 });
   }
 
+  // Google Flights ignores free-text multi-city queries (?q=...). It opens a
+  // multi-city itinerary only from the encoded `tfs` protobuf parameter, so we
+  // encode the legs, the cabin (1 economy, 3 business) and 1 adult ourselves.
   buildMultiCityUrl(legs, cabinClass = 'business', currency = 'USD') {
     const hl = 'en';
     const gl = currency === 'GBP' ? 'uk' : 'us';
-    const cabinText = cabinClass === 'business' ? 'business+class' : 'economy';
-    const segmentsQuery = legs
-      .map(l => `${l.from.toUpperCase()}+to+${l.to.toUpperCase()}+on+${l.date}`)
-      .join('+then+');
-    return `https://www.google.com/travel/flights?q=multi+city+${segmentsQuery}+in+${cabinText}&curr=${currency}&hl=${hl}&gl=${gl}`;
+    const cabinCode = cabinClass === 'business' ? 3 : 1;
+    const varint = (n) => {
+      let big = BigInt.asUintN(64, BigInt(n));
+      const out = [];
+      do {
+        let byte = Number(big & 0x7fn);
+        big >>= 7n;
+        if (big) byte |= 0x80;
+        out.push(byte);
+      } while (big);
+      return out;
+    };
+    const num = (field, n) => [...varint(field << 3), ...varint(n)];
+    const bytes = (field, data) => [...varint((field << 3) | 2), ...varint(data.length), ...data];
+    const text = (field, str) => bytes(field, Array.from(new TextEncoder().encode(str)));
+    const airport = (code) => [...num(1, 1), ...text(2, code.toUpperCase())];
+    const flights = legs.map(l =>
+      bytes(3, [...text(2, l.date), ...bytes(13, airport(l.from)), ...bytes(14, airport(l.to))])
+    );
+    const proto = [
+      ...num(1, 28), ...num(2, 2),
+      ...flights.flat(),
+      ...num(8, 1), ...num(9, cabinCode), ...num(14, 1),
+      ...bytes(16, num(1, -1)), ...num(19, 3)
+    ];
+    const tfs = btoa(String.fromCharCode(...proto))
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_')
+      .replace(/=+$/, '');
+    return `https://www.google.com/travel/flights/search?tfs=${tfs}&curr=${currency}&hl=${hl}&gl=${gl}`;
   }
 }
 
