@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flight Strike &amp; 3X Business Engine</title>
-<meta name="description" content="A Chrome extension (Manifest V3) that hunts cheaper business class fares by testing a third strike leg. Runs locally, zero cost.">
+<meta name="description" content="A Chrome and Firefox extension (Manifest V3) that hunts cheaper business class fares by testing a third strike leg. Runs locally, zero cost.">
 <meta name="theme-color" content="#0b1020">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
@@ -31,14 +31,15 @@
 <main id="top">
 <section class="hero">
   <div class="wrap">
-    <span class="pill" data-i18n="pill">Chrome extension · Manifest V3 · v2.0.1</span>
+    <span class="pill" data-i18n="pill">Chrome and Firefox extension · Manifest V3 · v2.1.0</span>
     <h1 data-i18n="h1">Find cheaper business class fares by testing a third leg.</h1>
     <p class="lead" data-i18n="lead">Flight Strike &amp; 3X Business Engine adds a "strike" flight to a multi-city itinerary and compares the final price with the normal round trip. It all runs in your browser. No paid APIs, no keys, no servers.</p>
     <div class="cta">
-      <a class="btn primary" href="downloads/flight-strike-engine-v2.0.1.zip" download data-i18n="cta_dl">Download source (.zip)</a>
+      <a class="btn primary" href="downloads/flight-strike-engine-v2.1.0.zip" download data-i18n="cta_dl">Download for Chrome (.zip)</a>
+      <a class="btn primary" href="downloads/flight-strike-engine-firefox-v2.1.0.zip" download data-i18n="cta_dl_ff" data-ff="1">Download for Firefox (.zip)</a>
       <a class="btn" href="#install" data-i18n="cta_steps">Install steps</a>
     </div>
-    <p class="note" data-i18n="cta_note">Chrome cannot install an extension from a web page. You load it once as an unpacked extension. It takes about a minute.</p>
+    <p class="note" data-i18n="cta_note">Chrome and Firefox cannot install an extension from this page. You load it yourself: unpacked in Chrome, as a temporary add-on in Firefox. It takes about a minute.</p>
   </div>
 </section>
 
@@ -81,8 +82,8 @@
 
 <section id="install" class="sec alt">
   <div class="wrap">
-    <h2 data-i18n="inst_h">Install (load unpacked)</h2>
-    <p class="sub" data-i18n="inst_p">This is a developer install. A website cannot add an extension to Chrome in one click, so follow these steps.</p>
+    <h2 data-i18n="inst_h">Install (Chrome)</h2>
+    <p class="sub" data-i18n="inst_p">This is a developer install. A website cannot add an extension to Chrome in one click, so follow these steps. Firefox steps are below.</p>
     <div class="install">
       <ol class="list">
         <li data-i18n="i1">Download the zip below and unzip it. You get a folder named <code>flight-strike-engine</code>.</li>
@@ -92,10 +93,26 @@
         <li data-i18n="i5">Click the extension icon. The dashboard opens in a full tab.</li>
       </ol>
       <div class="dl">
-        <a class="btn primary big" href="downloads/flight-strike-engine-v2.0.1.zip" download data-i18n="cta_dl">Download source (.zip)</a>
-        <p class="meta" data-i18n="dl_meta">v2.0.1 · about 28 KB · 13 files</p>
+        <a class="btn primary big" href="downloads/flight-strike-engine-v2.1.0.zip" download data-i18n="cta_dl">Download for Chrome (.zip)</a>
+        <p class="meta" data-i18n="dl_meta">v2.1.0 · about 29 KB · 13 files</p>
         <p class="meta"><a href="docs/guide-ar.pdf" data-i18n="guide">Full guide (PDF, Arabic)</a></p>
         <p class="meta" data-i18n="phone">Using a phone? Chrome on Android and iOS cannot load unpacked extensions. Use Chrome on a computer.</p>
+      </div>
+    </div>
+    <h2 id="firefox" style="margin-top:48px" data-i18n="ff_h">Install (Firefox)</h2>
+    <p class="sub" data-i18n="ff_p">Needs Firefox 128 or newer on a computer. This installs the add-on as temporary. Firefox removes it when you restart the browser, and you have to load it again. It only stays if the add-on is signed by Mozilla, and this build is not signed.</p>
+    <div class="install">
+      <ol class="list">
+        <li data-i18n="fi1">Download the Firefox zip and unzip it. You get a folder named <code>flight-strike-engine-firefox</code>.</li>
+        <li data-i18n="fi2">In Firefox, open <code>about:debugging#/runtime/this-firefox</code>.</li>
+        <li data-i18n="fi3">Click <b>Load Temporary Add-on...</b></li>
+        <li data-i18n="fi4">Open the unzipped folder and choose the file <code>manifest.json</code>.</li>
+        <li data-i18n="fi5">Click the extension icon in the toolbar (or in the puzzle menu). The dashboard opens in a full tab. If the icon is hidden, pin it from the puzzle menu.</li>
+      </ol>
+      <div class="dl">
+        <a class="btn primary big" href="downloads/flight-strike-engine-firefox-v2.1.0.zip" download data-i18n="cta_dl_ff" data-ff="1">Download for Firefox (.zip)</a>
+        <p class="meta" data-i18n="ff_meta">v2.1.0 · Firefox 128+ · temporary until signed</p>
+        <p class="meta" data-i18n="ff_phone">Firefox for Android is not supported by this build.</p>
       </div>
     </div>
   </div>
@@ -107,7 +124,12 @@
     <p class="sub" data-i18n="rel_p">Every release stays here. Install the newest, or download an older one if you need it. Each version is a zip you load the same way.</p>
     <div id="rel-list" class="rel-list">
       <article class="rel latest">
-        <div class="rel-top"><h3>v2.0.1</h3><span class="tag" data-i18n="rel_latest">Latest</span><span class="rel-date">2026-11-29</span>
+        <div class="rel-top"><h3>v2.1.0</h3><span class="tag" data-i18n="rel_latest">Latest</span><span class="rel-date">2026-11-29</span>
+        <a class="btn small" href="downloads/flight-strike-engine-v2.1.0.zip" download>Chrome</a> <a class="btn small" href="downloads/flight-strike-engine-firefox-v2.1.0.zip" download>Firefox</a></div>
+        <ul><li>New Firefox build (Firefox 128 or newer). Same dashboard, engine, providers and route database as Chrome.</li><li>The Firefox build runs its background as an event page, since Firefox has no MV3 service workers, and has a Gecko add-on ID.</li><li>Install in Firefox is temporary: it is removed when Firefox restarts unless the add-on is signed.</li><li>The Chrome build has no code changes. Only the version number moved to 2.1.0.</li></ul>
+      </article>
+      <article class="rel">
+        <div class="rel-top"><h3>v2.0.1</h3><span class="rel-date">2026-11-29</span>
         <a class="btn small" href="downloads/flight-strike-engine-v2.0.1.zip" download data-i18n="rel_dl">Download</a></div>
         <ul><li>Fixed the Google Flights multi-city link. It now opens all legs with the right cabin and currency instead of an empty search form.</li><li>Kayak and Momondo are unchanged.</li></ul>
       </article>
