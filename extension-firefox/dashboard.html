@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flight Strike &amp; 3X Business Engine</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header class="topbar glass">
+    <div class="brand">
+      <span class="logo">✈</span>
+      <h1>Flight Strike <span class="amp">&amp;</span> 3X Business Engine</h1>
+    </div>
+    <div id="pipeline-badge" class="pipeline-badge idle">Idle</div>
+    <button id="settings-btn" class="icon-btn" title="Settings">⚙️</button>
+  </header>
+
+  <main>
+    <section class="search-bar glass">
+      <div class="field">
+        <label for="origin">Origin</label>
+        <input id="origin" list="airport-list" placeholder="New York / JFK" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="dest">Destination</label>
+        <input id="dest" list="airport-list" placeholder="London / LHR" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="depart">Departure Date</label>
+        <input id="depart" type="date">
+      </div>
+      <div class="field">
+        <label for="return">Return Date</label>
+        <input id="return" type="date">
+      </div>
+      <div class="field actions">
+        <button id="search-btn" class="primary-btn">Search Deals</button>
+        <button id="resume-btn" class="ghost-btn hidden">Resume</button>
+      </div>
+      <datalist id="airport-list"></datalist>
+    </section>
+
+    <nav class="filter-bar">
+      <button class="pill active" data-filter="all">All Deals</button>
+      <button class="pill" data-filter="STAR_ALLIANCE">Star Alliance</button>
+      <button class="pill" data-filter="ONEWORLD">Oneworld</button>
+      <button class="pill" data-filter="SKYTEAM">SkyTeam</button>
+      <button class="pill" data-filter="baseline-match">Direct Baseline Match</button>
+    </nav>
+
+    <section id="results" class="results-grid"></section>
+
+    <section class="log-panel glass">
+      <h2>Engine Log</h2>
+      <ul id="engine-log"></ul>
+    </section>
+  </main>
+
+  <aside id="settings-drawer" class="drawer glass hidden">
+    <div class="drawer-head">
+      <h2>Settings</h2>
+      <button id="settings-close" class="icon-btn">✕</button>
+    </div>
+
+    <div class="drawer-section">
+      <label for="currency">Currency</label>
+      <select id="currency">
+        <option value="USD">USD ($) [Default]</option>
+        <option value="GBP">GBP (£)</option>
+      </select>
+
+      <label for="cabin">Cabin Class</label>
+      <select id="cabin">
+        <option value="business">Business Class [Default]</option>
+        <option value="economy">Economy</option>
+      </select>
+
+      <label for="strategy">Execution Strategy</label>
+      <select id="strategy">
+        <option value="hybrid">Hybrid In-Tab Hook + Semantic DOM [Default]</option>
+        <option value="visible">Visible Debug Tab</option>
+      </select>
+    </div>
+
+    <div class="drawer-section">
+      <h3>Database Portability</h3>
+      <div class="btn-row">
+        <button id="export-btn" class="ghost-btn">Export Database (JSON)</button>
+        <button id="import-btn" class="ghost-btn">Import Database (JSON)</button>
+        <button id="reset-btn" class="danger-btn">Reset to Golden Seed Routes</button>
+      </div>
+      <input id="import-file" type="file" accept="application/json,.json" class="hidden">
+    </div>
+
+    <div class="drawer-section">
+      <h3>Route Table Editor</h3>
+      <table id="route-table">
+        <thead>
+          <tr>
+            <th>On</th><th>Route</th><th>Country</th><th>Alliances</th>
+            <th>Carriers</th><th>Prio</th><th>Score</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="add-route">
+        <input id="add-from" placeholder="FROM" maxlength="3">
+        <input id="add-to" placeholder="TO" maxlength="3">
+        <input id="add-country" placeholder="Country">
+        <input id="add-alliances" placeholder="STAR_ALLIANCE,ONEWORLD">
+        <input id="add-carriers" placeholder="LH,BA">
+        <input id="add-priority" type="number" min="1" max="10" value="5">
+        <button id="add-route-btn" class="ghost-btn">Add</button>
+      </div>
+      <button id="save-routes-btn" class="primary-btn">Save Route Table</button>
+    </div>
+  </aside>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>
